@@ -10,7 +10,7 @@ import (
 )
 
 func TestEnrollmentAuthorizationAndTopology(t *testing.T) {
-	c := Config{CIDR: "10.77.0.0/30", NetworkID: "test", AdminToken: "admin"}
+	c := Config{CIDR: "10.94.1.0/30", NetworkID: "test", AdminToken: "admin"}
 	s, e := openController(t.TempDir(), c)
 	if e != nil {
 		t.Fatal(e)
@@ -53,7 +53,7 @@ func TestEnrollmentAuthorizationAndTopology(t *testing.T) {
 		t.Fatal("unapproved node has config", w.Code)
 	}
 	ns, e := s.nodes()
-	if e != nil || len(ns) != 2 || ns[0].Address != "10.77.0.1" {
+	if e != nil || len(ns) != 2 || ns[0].Address != "10.94.1.1" {
 		t.Fatal(ns, e)
 	}
 	if w := call("PUT", "/v1/admin/nodes/"+ns[0].ID, "admin", `{"approved":true,"gateway":true,"endpoint":"vpn.example.com:51820"}`); w.Code != 200 {
@@ -65,7 +65,7 @@ func TestEnrollmentAuthorizationAndTopology(t *testing.T) {
 }
 func TestRenderKeepsPrivateKeyLocal(t *testing.T) {
 	c := Config{PrivateKey: "local-private"}
-	d := Desired{Address: "10.77.0.2/32", Peers: []Peer{{PublicKey: "public", AllowedIPs: "10.77.0.0/24", Endpoint: "vpn:51820"}}}
+	d := Desired{Address: "10.94.1.2/32", Peers: []Peer{{PublicKey: "public", AllowedIPs: "10.94.1.0/24", Endpoint: "vpn:51820"}}}
 	b := render(c, d)
 	if !strings.Contains(b, "PrivateKey = local-private") || !strings.Contains(b, "PersistentKeepalive = 25") {
 		t.Fatal(b)

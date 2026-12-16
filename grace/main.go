@@ -557,7 +557,7 @@ func run() error {
 	if args[0] == "init" {
 		f := flag.NewFlagSet("init", flag.ContinueOnError)
 		role := f.String("role", "great-grace", "great-grace")
-		cidr := f.String("cidr", "10.77.0.0/24", "IPv4 overlay subnet")
+		cidr := f.String("cidr", "10.94.1.0/24", "IPv4 overlay subnet")
 		listen := f.String("listen", "127.0.0.1:8443", "loopback API listener")
 		if e = f.Parse(args[1:]); e != nil {
 			return e

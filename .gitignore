@@ -1,4 +1,5 @@
 grace/grace
+dist/
 grace-data/
 *.db
 *.db-shm

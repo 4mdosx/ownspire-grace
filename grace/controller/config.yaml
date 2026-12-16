@@ -1,0 +1,12 @@
+role: great-grace
+name: ""
+listen: 127.0.0.1:8443
+controller: http://127.0.0.1:8443
+cidr: 10.77.0.0/24
+network_id: 95c71b7fe4c31126d85907b6516fe1507865d41b72a47d3ba9f21779ca47bd57
+interface: wg-grace
+admin_token: 3e4f9a4275e61b62baa08ea420fb54b34c05494d177dc9e966ece6a9e66d2864
+node_id: ""
+node_token: ""
+private_key: ""
+public_key: ""
