@@ -4,3 +4,8 @@ grace-data/
 *.db
 *.db-shm
 *.db-wal
+
+# runtime state dirs (contain secrets)
+grace/controller/
+config.yaml
+run.lock
